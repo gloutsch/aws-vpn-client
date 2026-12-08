@@ -13,7 +13,7 @@ The AWS patch is intended to preserve these behaviours:
 
 ## Upgrading from v2.6.13 to v2.7.5
 
-During the upgrade to v2.7.5, the following upstream changes required adaptations in the v2.7.5 patch (`openvpn-v2.7.5-aws.patch`, since replaced by `openvpn-v2.7.9-aws.patch`; see git history):
+During the upgrade to v2.7.5, the following upstream changes required adaptations in the v2.7.5 patch (`openvpn-v2.7.5-aws.patch`; see git history):
 
 1. **`manage.c` (Type Changes):**
    Upstream updated the socket `len` variable from `int` to `ssize_t` to be more compliant with standard network APIs. The patch context had to be updated to match the new `ssize_t len = 0;` line.
@@ -50,7 +50,9 @@ Verification done:
 1. `patch -p1 --dry-run` against a fresh v2.7.9 tarball is clean.
 2. Default `./configure` then `make` builds with `[DCO]` and no compiler warnings.
 
-A full authenticated connection with 2.7.9 is the remaining check after the first real reconnect.
+## Current patch: v2.7.10
+
+The AWS patch applies to the upstream v2.7.10 release without fuzz. Only hunk line numbers in `manage.c` and `ssl.c` changed from the v2.7.9 patch.
 
 ## DCO (Data Channel Offload)
 

@@ -40,7 +40,7 @@ diff -ruN -x '*.orig' a/src/openvpn/error.h b/src/openvpn/error.h
 diff -ruN -x '*.orig' a/src/openvpn/manage.c b/src/openvpn/manage.c
 --- a/src/openvpn/manage.c	2026-11-05 14:07:25.000000000 +0100
 +++ b/src/openvpn/manage.c	2026-11-23 10:23:56.941503021 +0100
-@@ -2427,7 +2427,7 @@
+@@ -2484,7 +2484,7 @@
      /*
       * read command line from socket
       */
@@ -49,7 +49,7 @@ diff -ruN -x '*.orig' a/src/openvpn/manage.c b/src/openvpn/manage.c
      ssize_t len = 0;
  
  #ifdef TARGET_ANDROID
-@@ -2748,7 +2748,7 @@
+@@ -2805,7 +2805,7 @@
           * Allocate helper objects for command line input and
           * command output from/to the socket.
           */
@@ -103,7 +103,7 @@ diff -ruN -x '*.orig' a/src/openvpn/options.h b/src/openvpn/options.h
 diff -ruN -x '*.orig' a/src/openvpn/ssl.c b/src/openvpn/ssl.c
 --- a/src/openvpn/ssl.c	2026-11-05 14:07:25.000000000 +0100
 +++ b/src/openvpn/ssl.c	2026-11-23 10:23:56.942126807 +0100
-@@ -1836,7 +1836,7 @@
+@@ -1840,7 +1840,7 @@
  static bool
  write_empty_string(struct buffer *buf)
  {
@@ -112,7 +112,7 @@ diff -ruN -x '*.orig' a/src/openvpn/ssl.c b/src/openvpn/ssl.c
      {
          return false;
      }
-@@ -1847,12 +1847,12 @@
+@@ -1851,12 +1851,12 @@
  write_string(struct buffer *buf, const char *str, const int maxlen)
  {
      const size_t len = strlen(str) + 1;
@@ -127,7 +127,7 @@ diff -ruN -x '*.orig' a/src/openvpn/ssl.c b/src/openvpn/ssl.c
      {
          return false;
      }
-@@ -2223,6 +2223,10 @@
+@@ -2227,6 +2227,10 @@
          p2p_mode_ncp(multi, session);
      }
  
